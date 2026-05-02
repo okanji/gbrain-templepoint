@@ -1,0 +1,112 @@
+{
+  "version": "1.0.0-templepoint",
+  "companion": "_brain-filing-rules.md",
+  "description": "Temple Point hospitality filing rules. Replaces gbrain's founder-mode defaults. Single source of truth at ~/temple-point-brain/_brain-filing-rules.json; each workspace's skills/_brain-filing-rules.json symlinks here.",
+  "rules": [
+    {
+      "kind": "guest",
+      "directory": "guests/",
+      "examples": ["repeat guests", "VIP guests", "named bookings (Mueller, Tanaka)", "OTAs that brought them"],
+      "description": "A page whose primary subject is a guest. Use for any named individual who has stayed, is staying, or is booked to stay."
+    },
+    {
+      "kind": "supplier",
+      "directory": "suppliers/",
+      "examples": ["food vendors", "linen suppliers", "boat charters", "spa products", "channel partners"],
+      "description": "A page whose primary subject is one supplier, vendor, or external business partner."
+    },
+    {
+      "kind": "staff",
+      "directory": "staff/",
+      "examples": ["housekeeping crew", "kitchen brigade", "front desk team", "department heads"],
+      "description": "A page whose primary subject is a Temple Point team member."
+    },
+    {
+      "kind": "property",
+      "directory": "properties/",
+      "examples": ["temple-point", "lichthaus", "creekhaus-spa", "gym-and-tonic", "watersportscentre"],
+      "description": "A page whose primary subject is the resort, a sub-venue, or a sub-property."
+    },
+    {
+      "kind": "booking",
+      "directory": "bookings/",
+      "examples": ["group blocks", "weddings", "MICE", "corporate retreats", "long-stay arrangements"],
+      "description": "A page whose primary subject is a significant booking arc that spans multiple guests/dates."
+    },
+    {
+      "kind": "incident",
+      "directory": "incidents/",
+      "examples": ["complaints", "near-misses", "outages", "guest medical events", "security incidents"],
+      "description": "An operational incident, complaint, or near-miss worth tracking with a timeline."
+    },
+    {
+      "kind": "event",
+      "directory": "events/",
+      "examples": ["weddings", "kaleidoscope-2025", "festival-of-lights", "wet-fest", "pop-ups", "conferences"],
+      "description": "A scheduled event the resort is hosting or running, with its own arc."
+    },
+    {
+      "kind": "decision",
+      "directory": "decisions/",
+      "examples": ["pricing changes", "supplier swaps", "policy updates", "scope changes"],
+      "description": "A cross-agent decision worth persisting beyond a single daily journal entry."
+    },
+    {
+      "kind": "concept",
+      "directory": "concepts/",
+      "examples": ["SOPs", "policies", "frameworks", "runbooks", "checklists"],
+      "description": "A reusable piece of operational knowledge — SOP, policy, or framework — not tied to a specific entity."
+    },
+    {
+      "kind": "meeting",
+      "directory": "meetings/",
+      "examples": ["1:1s", "department stand-ups", "supplier negotiations", "guest debriefs"],
+      "description": "A meeting transcript or minutes. Propagate entities to staff/, suppliers/, guests/ pages."
+    },
+    {
+      "kind": "agent",
+      "directory": "agents/",
+      "examples": ["main/MEMORY.md", "reservations/journal/2026-04-27"],
+      "description": "Per-agent operational notes — mirror of workspace-*/MEMORY.md and daily journals."
+    },
+    {
+      "kind": "person",
+      "directory": "people/",
+      "examples": ["consultants", "external advisors", "non-staff non-guest individuals"],
+      "description": "RARE in hospitality. Use for individuals who are neither guests nor staff (e.g. external consultants, regulators). Most named individuals belong in guests/ or staff/."
+    },
+    {
+      "kind": "company",
+      "directory": "companies/",
+      "examples": ["partner companies that are not vendors", "agencies", "regulatory bodies"],
+      "description": "RARE in hospitality. Use for companies that are neither suppliers nor competing properties. Most belong in suppliers/."
+    },
+    {
+      "kind": "deal",
+      "directory": "deals/",
+      "examples": ["large MICE contracts", "long-term corporate accounts"],
+      "description": "Multi-month commercial arrangements that don't fit a single bookings/ entry. Use sparingly."
+    }
+  ],
+  "sources_dir": {
+    "directory": "sources/",
+    "purpose": "ONLY for raw data: ClickUp exports, OTA data dumps, periodic snapshots. A page with a clear primary subject (guest, supplier, property) does NOT belong here.",
+    "not_for": ["articles about a guest", "supplier due-diligence reports", "reusable SOPs"]
+  },
+  "notes": [
+    "The PRIMARY SUBJECT of the content determines the directory, not the format or source skill.",
+    "When in doubt: what would you search for to find this page again?",
+    "Cross-link from related directories via back-links — do not duplicate content.",
+    "Guest PII is sensitive: never copy into a public/group context. Stays in guests/ pages with appropriate ACCESS_POLICY.md tier."
+  ],
+  "dream_synthesize_paths": {
+    "description": "Dream-cycle write allow-list. Hospitality-adapted. Edit this list to extend the dream cycle's writable directories.",
+    "globs": [
+      "incidents/patterns/*",
+      "concepts/synthesized/*",
+      "decisions/synthesized/*",
+      "agents/*/synthesized/*",
+      "dream-cycle-summaries/*"
+    ]
+  }
+}
