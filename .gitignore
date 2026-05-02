@@ -1,0 +1,25 @@
+# Runtime / generated state — never commit
+.gbrain/
+*.pglite
+*.pglite-journal
+*.lock
+
+# Cloud-storage redirects (local-only pointers; cloud has the truth)
+*.redirect
+*.redirect.yaml
+
+# Editor / OS junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment / secrets — should never appear here, but defense in depth
+.env
+.env.*
+*.key
+*.pem
+secrets/

@@ -1,0 +1,24 @@
+# gbrain.yml — Temple Point brain repo configuration
+# Read by `gbrain sync`, `gbrain storage status`, `gbrain export`.
+
+# Storage tiering (v0.22.11+).
+# - db_tracked: directories whose markdown lives in BOTH this git repo AND the database.
+#               Edit either side; gbrain sync reconciles.
+# - db_only:    directories whose content lives ONLY in the database (auto-managed
+#               in .gitignore by gbrain sync). Use for bulk machine-generated content
+#               that would bloat the git repo.
+storage:
+  db_tracked:
+    - properties/
+    - guests/
+    - staff/
+    - suppliers/
+    - bookings/
+    - decisions/
+    - concepts/
+    - agents/
+    - events/
+    - incidents/
+  db_only:
+    - meetings/transcripts/
+    - media/
